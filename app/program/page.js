@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import { ambilProgram, ambilTrxProgram, hitungProgram } from '../../lib/program'
-import Kepala from '../components/Kepala'
+import KepalaUmum from '../components/KepalaUmum'
 import KartuProgram from '../components/KartuProgram'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Program — Kas Keluarga' }
+export const metadata = { title: 'Program — Kasflow' }
 
 export default async function Program() {
   const [pr, trx] = await Promise.all([ambilProgram(), ambilTrxProgram()])
@@ -14,7 +14,7 @@ export default async function Program() {
 
   return (
     <>
-      <Kepala />
+      <KepalaUmum />
       <main className="wrap sempit">
         <h1>Program</h1>
         <p className="pengantar">

@@ -7,6 +7,7 @@ import { hitungProgram, penyumbang } from '../lib/program.js'
 import { kelompokkan } from '../lib/riwayat.js'
 import { linkWa, pesanTransaksi, pesanAjakan } from '../lib/wa.js'
 import { rapikanUrl } from '../lib/situs.js'
+import { namaKas } from '../lib/merek.js'
 
 test('format: rupiah, bulan, rentang', () => {
   assert.equal(rp(1500000), 'Rp 1.500.000')
@@ -191,4 +192,16 @@ test('situs: alamat domain dirapikan, yang tidak sah diabaikan', () => {
   assert.equal(rapikanUrl(undefined), '')
   assert.equal(rapikanUrl('bukan alamat'), '')
   assert.equal(rapikanUrl('kaskeluarga'), '')
+})
+
+test('merek: nama kas bawaan dan pihak "Kas" dianggap kosong saat impor', () => {
+  assert.equal(namaKas(null), 'Kas Organisasi')
+  assert.equal(namaKas({ nama_kas: '  ' }), 'Kas Organisasi')
+  assert.equal(namaKas({ nama_kas: 'Kas Masjid Al-Ikhlas' }), 'Kas Masjid Al-Ikhlas')
+  const { baris } = siapkanBaris(parseCsv(
+    'Tanggal;Jenis;Kategori;Jumlah (Rp);Dari;Untuk;Keperluan\r\n' +
+    '2026-10-03;Masuk;Sumbangan;50000;Budi;Kas;Iuran\r\n' +
+    '2026-10-04;Keluar;Konsumsi;20000;Kas Keluarga;Toko;Snack\r\n'))
+  assert.equal(baris[0].ke, null)
+  assert.equal(baris[1].dari, null)
 })

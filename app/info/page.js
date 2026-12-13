@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import { ambilPengaturan } from '../../lib/pengaturan'
-import Kepala from '../components/Kepala'
+import KepalaUmum from '../components/KepalaUmum'
 import InfoBayar from '../components/InfoBayar'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Info — Kas Keluarga' }
+export const metadata = { title: 'Info — Kasflow' }
 
 export default async function Info() {
   const { data: p, error } = await ambilPengaturan()
@@ -12,7 +12,7 @@ export default async function Info() {
 
   return (
     <>
-      <Kepala />
+      <KepalaUmum />
       <main className="wrap sempit">
         <h1>Info</h1>
 
@@ -38,7 +38,7 @@ export default async function Info() {
           <section className="panel">
             <h2>Transparansi data</h2>
             <p>
-              Semua orang di keluarga bisa melihat saldo dan setiap catatan, tetapi hanya bendahara yang bisa mengubahnya.
+              Semua anggota bisa melihat saldo dan setiap catatan, tetapi hanya bendahara yang bisa mengubahnya.
               Setiap perubahan tercatat otomatis.
             </p>
             <p className="aksi-baris">

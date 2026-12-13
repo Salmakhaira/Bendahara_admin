@@ -42,7 +42,7 @@ export default function BendaharaLayout({ children }) {
 
   if (!sesi) return (
     <>
-      <Kepala mode={false}><Link href="/">Kembali ke halaman keluarga</Link></Kepala>
+      <Kepala mode={false}><Link href="/">Kembali ke halaman anggota</Link></Kepala>
       <main className="wrap tengah">
         <form className="panel masuk-kartu" onSubmit={masuk}>
           <h1>Masuk bendahara</h1>
@@ -62,7 +62,7 @@ export default function BendaharaLayout({ children }) {
 
   if (!admin) return (
     <>
-      <Kepala mode={false}><Link href="/">Halaman keluarga</Link></Kepala>
+      <Kepala mode={false}><Link href="/">Halaman anggota</Link></Kepala>
       <main className="wrap tengah">
         <div className="panel masuk-kartu">
           <h1>Akun ini bukan bendahara</h1>
@@ -79,7 +79,7 @@ export default function BendaharaLayout({ children }) {
   return (
     <SesiContext.Provider value={{ email: sesi.user.email }}>
       <Kepala mode="admin">
-        <Link href="/" className="hide-hp">Lihat sebagai keluarga</Link>
+        <Link href="/" className="hide-hp">Lihat sebagai anggota</Link>
         <button className="btn kecil terang" onClick={() => supabase.auth.signOut()}>Keluar</button>
       </Kepala>
       {children}

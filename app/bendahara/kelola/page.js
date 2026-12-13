@@ -4,11 +4,11 @@ import { supabase } from '../../../lib/supabase'
 
 const KARTU = [
   ['/bendahara/program', 'Program sumbangan', 'Tujuan sumbangan dan target dana'],
-  ['/bendahara/anggota', 'Daftar nama keluarga', 'Untuk memilih nama penyumbang dengan cepat'],
+  ['/bendahara/anggota', 'Daftar anggota', 'Untuk memilih nama penyumbang dengan cepat'],
   ['/bendahara/pengaturan', 'Pengaturan', 'Rekening, nama kas, pengurus'],
   ['/bendahara/impor', 'Impor catatan lama', 'Masukkan catatan dari file CSV/Excel'],
   ['/riwayat', 'Riwayat perubahan', 'Siapa mengubah apa dan kapan'],
-  ['/', 'Lihat sebagai keluarga', 'Tampilan yang dilihat anggota'],
+  ['/', 'Lihat sebagai anggota', 'Tampilan yang dilihat anggota'],
 ]
 
 export default function Kelola() {

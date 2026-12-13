@@ -3,8 +3,9 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { supabase } from '../../../lib/supabase'
 import { ambilPengaturan } from '../../../lib/pengaturan'
+import { NAMA_KAS_BAWAAN } from '../../../lib/merek'
 
-const AWAL = { nama_kas: 'Kas Keluarga', bank: '', no_rekening: '', atas_nama: '', info: '', pengurus: '' }
+const AWAL = { nama_kas: NAMA_KAS_BAWAAN, bank: '', no_rekening: '', atas_nama: '', info: '', pengurus: '' }
 
 export default function PengaturanAdmin() {
   const [f, setF] = useState(AWAL)
@@ -24,7 +25,7 @@ export default function PengaturanAdmin() {
     setSibuk(true)
     const v = (s) => (String(s).trim() || null)
     const { error } = await supabase.from('pengaturan').upsert({
-      id: 1, nama_kas: v(f.nama_kas) ?? 'Kas Keluarga', bank: v(f.bank), no_rekening: v(f.no_rekening), atas_nama: v(f.atas_nama),
+      id: 1, nama_kas: v(f.nama_kas) ?? NAMA_KAS_BAWAAN, bank: v(f.bank), no_rekening: v(f.no_rekening), atas_nama: v(f.atas_nama),
       info: v(f.info), pengurus: v(f.pengurus),
     })
     setSibuk(false)

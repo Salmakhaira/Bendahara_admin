@@ -48,7 +48,7 @@ export default function Ringkasan() {
   const langkah = [
     [program.length > 0, 'Buat program sumbangan pertama', '/bendahara/program'],
     [adaInfoBayar(p), 'Isi info pembayaran (rekening)', '/bendahara/pengaturan'],
-    [anggota.length > 0, 'Tambahkan daftar nama keluarga', '/bendahara/anggota'],
+    [anggota.length > 0, 'Tambahkan daftar anggota', '/bendahara/anggota'],
     [terbaru.length > 0, 'Catat transaksi pertama atau impor catatan lama', '/bendahara/impor'],
   ]
   const baruMulai = langkah.some(([ok]) => !ok)

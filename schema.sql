@@ -1,5 +1,5 @@
 -- ============================================================
--- Kas Keluarga — skema database
+-- Kasflow — skema database
 -- Aman dijalankan berulang kali (idempoten), baik di proyek Supabase
 -- baru maupun yang sudah punya tabel `transaksi` lama: data lama tidak hilang.
 -- Jalankan seluruh isi file ini di Supabase > SQL Editor.
@@ -43,7 +43,7 @@ $$;
 -- Kas ini bersifat SUKARELA: tidak ada iuran wajib. Uang masuk adalah sumbangan,
 -- uang keluar adalah penyaluran untuk hal-hal yang bermanfaat.
 --
--- anggota : daftar nama keluarga (untuk memilih nama penyumbang, bukan tagihan).
+-- anggota : daftar nama anggota (untuk memilih nama penyumbang, bukan tagihan).
 -- program : tujuan sumbangan, misalnya "Santunan sakit" atau "Renovasi musala".
 --           `target` boleh kosong (tanpa target). `status` = aktif / selesai.
 create table if not exists anggota (
@@ -90,11 +90,11 @@ create policy "bendahara tambah anggota" on anggota for insert to authenticated 
 create policy "bendahara ubah anggota" on anggota for update to authenticated using (is_admin()) with check (is_admin());
 create policy "bendahara hapus anggota" on anggota for delete to authenticated using (is_admin());
 
--- 2c. PENGATURAN (info pembayaran untuk keluarga) --------------
+-- 2c. PENGATURAN (info pembayaran untuk anggota) --------------
 -- Hanya satu baris (id = 1). Ditampilkan di halaman Info.
 create table if not exists pengaturan (
   id int primary key default 1 check (id = 1),
-  nama_kas text not null default 'Kas Keluarga',
+  nama_kas text not null default 'Kas Organisasi',
   bank text,
   no_rekening text,
   atas_nama text,
@@ -126,7 +126,7 @@ create policy "bendahara hapus"   on transaksi for delete to authenticated using
 
 -- 4. RIWAYAT PERUBAHAN (audit log) ---------------------------
 -- Setiap tambah/ubah/hapus tercatat otomatis dan TIDAK bisa diedit lewat API.
--- Keluarga bisa melihatnya di halaman /riwayat, sehingga semuanya transparan.
+-- Anggota bisa melihatnya di halaman /riwayat, sehingga semuanya transparan.
 create table if not exists transaksi_log (
   id bigint generated always as identity primary key,
   waktu timestamptz not null default now(),
@@ -194,7 +194,7 @@ from transaksi
 group by 1;
 
 -- 6. BUKTI TRANSFER (storage) --------------------------------
--- Bucket publik agar keluarga bisa membuka foto; hanya admin yang bisa
+-- Bucket publik agar anggota bisa membuka foto; hanya admin yang bisa
 -- mengunggah/mengganti/menghapus. Dibatasi 5 MB dan hanya gambar.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('bukti', 'bukti', true, 5242880, array['image/jpeg','image/png','image/webp','image/heic'])

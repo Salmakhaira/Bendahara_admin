@@ -15,7 +15,7 @@ const IKON = {
 
 // [alamat, label, ikon, alamat lain yang ikut menandai menu ini]
 const MENU = {
-  keluarga: [
+  anggota: [
     ['/', 'Beranda', 'beranda', ['/program']],
     ['/catatan', 'Catatan', 'catatan', ['/laporan', '/riwayat']],
     ['/info', 'Info', 'info'],

@@ -3,10 +3,10 @@ import { supabase } from '../../lib/supabase'
 import { rp, tgl, waktu } from '../../lib/format'
 import { ambilProgram, petaNama } from '../../lib/program'
 import { kelompokkan } from '../../lib/riwayat'
-import Kepala from '../components/Kepala'
+import KepalaUmum from '../components/KepalaUmum'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Riwayat perubahan — Kas Keluarga' }
+export const metadata = { title: 'Riwayat perubahan — Kasflow' }
 
 const NAMA = { tambah: 'Ditambahkan', ubah: 'Diubah', hapus: 'Dihapus' }
 const LABEL = {
@@ -42,12 +42,12 @@ export default async function Riwayat({ searchParams }) {
 
   return (
     <>
-      <Kepala />
+      <KepalaUmum />
       <main className="wrap sempit">
         <h1>Riwayat perubahan</h1>
         <p className="pengantar">
           Setiap kali bendahara menambah, mengubah, atau menghapus catatan, kejadiannya tercatat otomatis
-          di sini dan tidak bisa dihapus, sehingga semua keluarga bisa ikut memantau.
+          di sini dan tidak bisa dihapus, sehingga semua anggota bisa ikut memantau.
         </p>
 
         {error && <div className="notif err" role="alert">Riwayat belum bisa dimuat. Coba muat ulang halaman.</div>}

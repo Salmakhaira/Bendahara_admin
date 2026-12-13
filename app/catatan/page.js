@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { supabase } from '../../lib/supabase'
 import { rp, bulanLabel } from '../../lib/format'
 import { bacaFilter, terapkanFilter, urutan, qs } from '../../lib/query'
-import Kepala from '../components/Kepala'
+import KepalaUmum from '../components/KepalaUmum'
 import { ambilProgram, petaNama } from '../../lib/program'
 import Kartu from '../components/Kartu'
 
@@ -28,7 +28,7 @@ export default async function Catatan({ searchParams }) {
   if (gagal) {
     return (
       <>
-        <Kepala />
+        <KepalaUmum />
         <main className="wrap sempit">
           <h1>Data belum bisa dimuat</h1>
           <div className="notif err" role="alert">
@@ -61,7 +61,7 @@ export default async function Catatan({ searchParams }) {
 
   return (
     <>
-      <Kepala />
+      <KepalaUmum />
       <main className="wrap sempit">
         <h1>Catatan kas</h1>
 

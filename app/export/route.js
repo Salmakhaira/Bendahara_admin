@@ -1,6 +1,7 @@
 import { supabase } from '../../lib/supabase'
 import { ambilProgram, petaNama } from '../../lib/program'
 import { bacaFilter, terapkanFilter, urutan } from '../../lib/query'
+import { PIHAK_KAS } from '../../lib/merek'
 
 export const dynamic = 'force-dynamic'
 
@@ -29,7 +30,7 @@ export async function GET(req) {
     [
       t.tanggal, t.tipe === 'masuk' ? 'Masuk' : 'Keluar', t.kategori,
       t.tipe === 'masuk' ? t.jumlah : -t.jumlah,
-      t.dari || 'Kas keluarga', t.ke || 'Kas keluarga', t.alasan,
+      t.dari || PIHAK_KAS, t.ke || PIHAK_KAS, t.alasan,
       prog[t.program_id] ?? '',
     ].map(sel).join(';')
   )
@@ -39,7 +40,7 @@ export async function GET(req) {
   return new Response(csv, {
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',
-      'Content-Disposition': `attachment; filename="kas-keluarga${filter.bulan ? '-' + filter.bulan : ''}-${new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' })}.csv"`,
+      'Content-Disposition': `attachment; filename="kasflow${filter.bulan ? '-' + filter.bulan : ''}-${new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' })}.csv"`,
       'Cache-Control': 'no-store',
     },
   })

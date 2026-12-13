@@ -10,6 +10,7 @@ import { ambilPengaturan } from '../../../lib/pengaturan'
 import { pesanTransaksi } from '../../../lib/wa'
 import Saldo from '../../components/Saldo'
 import BagikanWa from '../../components/BagikanWa'
+import { NAMA_KAS_BAWAAN } from '../../../lib/merek'
 
 const digit = (s) => s.replace(/\D/g, '').slice(0, 13)
 const titik = (s) => (s ? Number(s).toLocaleString('id-ID') : '')
@@ -42,7 +43,7 @@ function Form() {
   const [sibuk, setSibuk] = useState(false)
   const [kunciFile, setKunciFile] = useState(0)
   const [ringkas, setRingkas] = useState(null)
-  const [namaKas, setNamaKas] = useState('Kas Keluarga')
+  const [namaKas, setNamaKas] = useState(NAMA_KAS_BAWAAN)
   const fileRef = useRef(null)
 
   const masuk = form.tipe === 'masuk'
@@ -163,7 +164,7 @@ function Form() {
         <div className="utama">
           {sukses && (
             <div className="notif ok" role="status">
-              <b>Tersimpan.</b> Catatan sudah tampil di halaman keluarga.
+              <b>Tersimpan.</b> Catatan sudah tampil di halaman anggota.
               <div className="alat-btn jarak">
                 <BagikanWa teks={sukses.wa} label="Bagikan ke WhatsApp" />
                 <Link className="btn kecil garis" href="/bendahara/catatan">Lihat catatan</Link>

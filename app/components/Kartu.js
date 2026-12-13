@@ -1,5 +1,6 @@
 import { rp, tgl } from '../../lib/format'
 import { buktiUrl } from '../../lib/supabase'
+import { PIHAK_KAS } from '../../lib/merek'
 
 // Satu baris catatan (seperti baris buku kas).
 // `program` (opsional) = nama program tempat catatan ini ditandai.
@@ -21,7 +22,7 @@ export default function Kartu({ t, aksi, program }) {
       <div className="tx-isi">
         <h3>{t.alasan}</h3>
         <p className="tx-pihak">
-          Dari <b>{t.dari || 'Kas keluarga'}</b> ke <b>{t.ke || 'Kas keluarga'}</b>
+          Dari <b>{t.dari || PIHAK_KAS}</b> ke <b>{t.ke || PIHAK_KAS}</b>
         </p>
         {(t.kategori || program || t.bukti_path || t.diubah_pada) && (
           <div className="tx-meta">

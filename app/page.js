@@ -3,7 +3,8 @@ import { supabase } from '../lib/supabase'
 import { urutan } from '../lib/query'
 import { ambilProgram, ambilTrxProgram, hitungProgram, petaNama } from '../lib/program'
 import { ambilPengaturan } from '../lib/pengaturan'
-import Kepala from './components/Kepala'
+import { namaKas } from '../lib/merek'
+import KepalaUmum from './components/KepalaUmum'
 import Kartu from './components/Kartu'
 import Saldo from './components/Saldo'
 import KartuProgram from './components/KartuProgram'
@@ -22,7 +23,7 @@ export default async function Beranda() {
   if (ringkas.error || terbaru.error) {
     return (
       <>
-        <Kepala />
+        <KepalaUmum />
         <main className="wrap sempit">
           <h1>Data belum bisa dimuat</h1>
           <div className="notif err" role="alert">
@@ -41,9 +42,9 @@ export default async function Beranda() {
 
   return (
     <>
-      <Kepala />
+      <KepalaUmum />
       <main className="wrap beranda-wrap">
-        <h1 className="sr">Kas Keluarga</h1>
+        <h1 className="sr">{namaKas(p)}</h1>
         <div className="beranda">
           <div className="b-saldo"><Saldo r={ringkas.data} /></div>
 

@@ -1,4 +1,4 @@
-/* ============ Kas Keluarga — gaya "buku kas" terang ============
+/* ============ Kasflow — gaya "buku kas" terang ============
    Prinsip: terang & lega, huruf besar dengan kontras tinggi (semua pasangan warna
    lolos WCAG AA), hijau/merah HANYA untuk arti uang masuk/keluar.
    Semua ukuran memakai rem dan root font ikut lebar layar, jadi tampilan
@@ -214,7 +214,7 @@ legend{font-weight:700;font-size:.95rem;padding:0;margin-bottom:.3rem}
 .menu-bawah{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--kertas);border-top:1px solid var(--garis);padding-bottom:env(safe-area-inset-bottom)}
 .menu-bawah a{flex:1;display:grid;justify-items:center;align-content:center;gap:.15rem;min-height:4.4rem;text-decoration:none;color:var(--redup);font-size:1rem;font-weight:700}
 .menu-bawah a.on{color:var(--primer)}
-.menu-bawah.keluarga a.on{background:var(--primer-bg)}
+.menu-bawah.anggota a.on{background:var(--primer-bg)}
 .menu-bawah .ik svg{width:1.9rem;height:1.9rem;display:block}
 .menu-bawah a.utama .ik{background:var(--primer);color:#fff;border-radius:999px;width:2.8rem;height:2.8rem;display:grid;place-items:center;margin-top:-1rem;box-shadow:0 2px 8px rgba(40,72,201,.35)}
 .menu-bawah a.utama{color:var(--primer)}
@@ -417,3 +417,7 @@ body>main{flex:1 0 auto;width:100%}
   .kaki-tautan{grid-template-columns:repeat(3,auto);gap:.1rem 2rem}
 }
 @media print{.kaki{display:none}}
+
+/* nama kas organisasi bisa panjang: potong dengan … di bilah atas */
+.merek{min-width:0}
+.merek-nama{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}

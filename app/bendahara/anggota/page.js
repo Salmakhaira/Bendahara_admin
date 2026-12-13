@@ -70,7 +70,7 @@ export default function AnggotaAdmin() {
 
   return (
     <main className="wrap">
-      <div className="alat"><h1>Daftar nama keluarga</h1><Link className="btn kecil garis" href="/bendahara/kelola">‹ Kelola</Link></div>
+      <div className="alat"><h1>Daftar anggota</h1><Link className="btn kecil garis" href="/bendahara/kelola">‹ Kelola</Link></div>
       <p className="pengantar">Daftar ini hanya untuk memilih nama penyumbang dengan cepat saat mencatat. Tidak ada iuran atau tagihan.</p>
       {pesan && <div className={'notif ' + pesan.jenis} role={pesan.jenis === 'err' ? 'alert' : 'status'}>{pesan.teks}</div>}
       <div className="tata admin">

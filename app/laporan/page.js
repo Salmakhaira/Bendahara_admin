@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import { supabase } from '../../lib/supabase'
 import { rp, bulanLabel } from '../../lib/format'
-import Kepala from '../components/Kepala'
+import KepalaUmum from '../components/KepalaUmum'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Laporan — Kas Keluarga' }
+export const metadata = { title: 'Laporan — Kasflow' }
 
 export default async function Laporan() {
   const { data, error } = await supabase.from('ringkasan_bulanan').select('*').order('bulan', { ascending: true })
@@ -18,7 +18,7 @@ export default async function Laporan() {
 
   return (
     <>
-      <Kepala />
+      <KepalaUmum />
       <main className="wrap laporan-wrap">
         <h1>Laporan</h1>
         <p className="pengantar">

@@ -6,7 +6,7 @@ import { urutan } from '../../../lib/query'
 import { hitungProgram, penyumbang } from '../../../lib/program'
 import { ambilPengaturan, adaInfoBayar } from '../../../lib/pengaturan'
 import { pesanAjakan } from '../../../lib/wa'
-import Kepala from '../../components/Kepala'
+import KepalaUmum from '../../components/KepalaUmum'
 import Kartu from '../../components/Kartu'
 import InfoBayar from '../../components/InfoBayar'
 import BagikanWa from '../../components/BagikanWa'
@@ -31,7 +31,7 @@ export default async function DetailProgram({ params }) {
 
   return (
     <>
-      <Kepala />
+      <KepalaUmum />
       <main className="wrap">
         <p><Link href="/program">‹ Semua program</Link></p>
         <div className="tata">

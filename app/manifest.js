@@ -1,8 +1,10 @@
+import { APLIKASI, DESKRIPSI } from '../lib/merek'
+
 export default function manifest() {
   return {
-    name: 'Kas Keluarga',
-    short_name: 'Kas Keluarga',
-    description: 'Catatan kas keluarga: saldo, program sumbangan, pemasukan dan pengeluaran.',
+    name: APLIKASI,
+    short_name: APLIKASI,
+    description: DESKRIPSI,
     start_url: '/',
     display: 'standalone',
     background_color: '#f5f6fa',

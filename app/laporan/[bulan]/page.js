@@ -5,12 +5,13 @@ import { rp, tgl, bulanLabel, geserBulan, adalahBulan, waktu } from '../../../li
 import { ambilProgram, petaNama } from '../../../lib/program'
 import { ambilPengaturan } from '../../../lib/pengaturan'
 import { pesanRingkasan } from '../../../lib/wa'
-import Kepala from '../../components/Kepala'
+import KepalaUmum from '../../components/KepalaUmum'
 import CetakTombol from '../../components/CetakTombol'
 import BagikanWa from '../../components/BagikanWa'
+import { namaKas } from '../../../lib/merek'
 
 export const dynamic = 'force-dynamic'
-export const generateMetadata = ({ params }) => ({ title: `Laporan ${adalahBulan(params.bulan) ? bulanLabel(params.bulan) : ''} — Kas Keluarga` })
+export const generateMetadata = ({ params }) => ({ title: `Laporan ${adalahBulan(params.bulan) ? bulanLabel(params.bulan) : ''} — Kasflow` })
 
 export default async function LaporanBulan({ params }) {
   const bulan = params.bulan
@@ -48,7 +49,7 @@ export default async function LaporanBulan({ params }) {
 
   return (
     <>
-      <Kepala />
+      <KepalaUmum />
       <main className="wrap laporan-wrap">
         <div className="tanpa-cetak laporan-alat">
           <Link href="/laporan">‹ Semua laporan</Link>
@@ -60,7 +61,7 @@ export default async function LaporanBulan({ params }) {
 
         <article className="kertas-laporan">
           <header>
-            <p className="redup">{p?.nama_kas ?? 'Kas Keluarga'}</p>
+            <p className="redup">{namaKas(p)}</p>
             <h1>Laporan Kas {bulanLabel(bulan)}</h1>
           </header>
 

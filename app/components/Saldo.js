@@ -1,6 +1,6 @@
 import { rp } from '../../lib/format'
 
-// Kartu saldo + batang "terpakai". Dipakai di halaman keluarga dan bendahara.
+// Kartu saldo + batang "terpakai". Dipakai di halaman anggota dan bendahara.
 export default function Saldo({ r, akun }) {
   const masuk = Number(r?.total_masuk ?? 0)
   const keluar = Number(r?.total_keluar ?? 0)
