@@ -6,6 +6,7 @@ import { parseCsv, ubahTanggal, ubahJumlah, siapkanBaris, cariTabel, excelKeTabe
 import { hitungProgram, penyumbang } from '../lib/program.js'
 import { kelompokkan } from '../lib/riwayat.js'
 import { linkWa, pesanTransaksi, pesanAjakan } from '../lib/wa.js'
+import { rapikanUrl } from '../lib/situs.js'
 
 test('format: rupiah, bulan, rentang', () => {
   assert.equal(rp(1500000), 'Rp 1.500.000')
@@ -180,4 +181,14 @@ test('riwayat: penambahan beruntun digabung, selain itu tetap satuan', () => {
   // jarak > 5 menit memutus kelompok
   const renggang = [mk(3, 'tambah', 0), mk(2, 'tambah', 10), mk(1, 'tambah', 20)]
   assert.equal(kelompokkan(renggang).length, 3)
+})
+
+test('situs: alamat domain dirapikan, yang tidak sah diabaikan', () => {
+  assert.equal(rapikanUrl('kas.keluarga.id'), 'https://kas.keluarga.id')
+  assert.equal(rapikanUrl(' https://kas.keluarga.id/ '), 'https://kas.keluarga.id')
+  assert.equal(rapikanUrl('http://localhost:3000/'), 'http://localhost:3000')
+  assert.equal(rapikanUrl(''), '')
+  assert.equal(rapikanUrl(undefined), '')
+  assert.equal(rapikanUrl('bukan alamat'), '')
+  assert.equal(rapikanUrl('kaskeluarga'), '')
 })

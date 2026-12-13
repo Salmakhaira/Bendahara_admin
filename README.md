@@ -18,6 +18,24 @@ Aplikasi catatan kas keluarga besar. **Keluarga** hanya bisa melihat saldo dan c
 3. Salin `.env.example` menjadi `.env.local`, isi URL dan anon key (*Project Settings > API*).
 4. `npm install && npm run dev`
 5. Deploy: push ke GitHub, import di Vercel, isi 2 environment variable yang sama.
+6. Opsional: pakai domain sendiri (lihat bagian berikut).
+
+## Pakai domain sendiri
+
+Situs tetap bisa dibuka di alamat `*.vercel.app`; domain sendiri (mis. `kas.namakeluarga.id`) membuatnya lebih mudah diingat dan dipercaya.
+
+1. **Beli domain** di registrar mana pun (Niagahoster, Rumahweb, Cloudflare, dll.). Subdomain dari domain yang sudah ada juga bisa.
+2. **Vercel > Project > Settings > Domains > Add**, ketik domainnya. Vercel menampilkan catatan DNS yang perlu dibuat:
+   - subdomain (`kas.namakeluarga.id`): record `CNAME` ke nilai yang diberikan Vercel;
+   - domain utama (`namakeluarga.id`): record `A` ke IP yang diberikan Vercel.
+   Buat record itu di panel DNS registrar, lalu tunggu sampai status di Vercel *Valid Configuration* (biasanya beberapa menit, paling lama 48 jam). Sertifikat HTTPS dibuat otomatis.
+3. Agar alamat lama ikut pindah: di daftar Domains, ubah domain `*.vercel.app` menjadi **Redirect to** domain baru (308).
+4. **Vercel > Settings > Environment Variables**: tambahkan `NEXT_PUBLIC_SITE_URL` = `https://kas.namakeluarga.id` (Production), lalu **Redeploy**.
+   Variabel ini dipakai untuk tautan di pesan WhatsApp dan gambar pratinjau tautan, jadi keluarga selalu menerima alamat domain sendiri.
+5. **Supabase > Authentication > URL Configuration**: isi *Site URL* dengan domain baru (login bendahara memakai email + kata sandi, jadi ini hanya untuk jaga-jaga).
+
+Situs tetap tidak diindeks Google (`noindex`), juga di domain baru. Gambar pratinjau tautan (`app/opengraph-image.js`) sengaja tidak memuat saldo atau nama.
+
 
 ## Sudah punya versi lama?
 
@@ -31,7 +49,7 @@ Kas ini **sukarela**: tidak ada iuran wajib atau tagihan. Uang masuk adalah sumb
 
 **Program** = tujuan sumbangan (misalnya "Santunan sakit", "Renovasi musala"). Target dana boleh kosong. Setiap transaksi boleh ditandai program, sehingga terlihat berapa yang terkumpul, berapa yang disalurkan, dan sisanya.
 
-**Keluarga** (menu bawah di HP, menu atas di laptop): Beranda (saldo, program berjalan, cara berdonasi), Program (daftar dan detail program, ucapan terima kasih kepada penyumbang), Catatan, Laporan (per bulan, bisa dicetak / simpan PDF, ada ringkasan per program), Info (rekening, pengurus, cara pasang di layar utama HP).
+**Keluarga** (menu bawah di HP, menu atas di laptop): Beranda (saldo, program berjalan, cara berdonasi; dua kolom di laptop), Program (daftar dan detail program, ucapan terima kasih kepada penyumbang), Catatan, Laporan (per bulan, bisa dicetak / simpan PDF, ada ringkasan per program), Info (rekening, pengurus, cara pasang di layar utama HP).
 
 **Bendahara** (`/bendahara`): Ringkasan, Program (buat, ubah, tandai selesai), Catat (pilih nama dari daftar, pilih program), Catatan (ubah / hapus), Kelola (Daftar nama, Pengaturan, Impor Excel/CSV, Riwayat, Unduh cadangan).
 
@@ -49,7 +67,7 @@ Nama penyumbang dan jumlahnya bisa dibaca siapa pun yang memegang tautan situs (
 
 ## Perawatan
 
-- **Tes otomatis**: `npm install` lalu `npm test` (17 tes untuk pembaca impor, filter, ringkasan program, riwayat, dan pesan WhatsApp). Tidak butuh koneksi Supabase.
+- **Tes otomatis**: `npm install` lalu `npm test` (18 tes untuk pembaca impor, filter, ringkasan program, riwayat, pesan WhatsApp, dan alamat domain). Tidak butuh koneksi Supabase.
 - **Supabase paket gratis dijeda bila lama tidak aktif.** File `vercel.json` menjadwalkan panggilan harian ke `/api/ping` supaya project tetap aktif. Jika situs tiba-tiba kosong, buka dashboard Supabase dan tekan *Restore*.
 - **Cadangan**: Kelola > Unduh cadangan menghasilkan CSV yang bisa diimpor kembali lewat Kelola > Impor.
 - **Impor ratusan baris** muncul di Riwayat sebagai satu entri gabungan, bukan ratusan baris.

@@ -42,12 +42,12 @@ export default async function Beranda() {
   return (
     <>
       <Kepala />
-      <main className="wrap sempit">
+      <main className="wrap beranda-wrap">
         <h1 className="sr">Kas Keluarga</h1>
-        <div className="tumpuk">
-          <Saldo r={ringkas.data} />
+        <div className="beranda">
+          <div className="b-saldo"><Saldo r={ringkas.data} /></div>
 
-          <section aria-label="Catatan terbaru">
+          <section className="b-catatan" aria-label="Catatan terbaru">
             <h2>Uang masuk dan keluar terbaru</h2>
             {baris.length > 0 ? (
               <div className="buku jarak">{baris.map((t) => <Kartu key={t.id} t={t} program={namaProgram[t.program_id]} />)}</div>
@@ -58,15 +58,18 @@ export default async function Beranda() {
           </section>
 
           {aktif.length > 0 && (
-            <section aria-label="Program berjalan">
-              <h2>Program sumbangan</h2>
+            <section className="b-program" aria-label="Program berjalan">
+              <div className="judul-baris">
+                <h2>Program sumbangan</h2>
+                <Link href="/program">Semua program</Link>
+              </div>
               <div className="tumpuk jarak">
                 {aktif.slice(0, 3).map((p) => <KartuProgram key={p.id} p={p} h={p.h} />)}
               </div>
             </section>
           )}
 
-          <p className="jaminan">
+          <p className="jaminan b-jaminan">
             Hanya bendahara yang bisa mengubah catatan. Setiap perubahan tercatat di{' '}
             <Link href="/riwayat">riwayat perubahan</Link>.
           </p>
