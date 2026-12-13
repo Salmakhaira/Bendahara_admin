@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { supabase } from '../../lib/supabase'
 import Kepala from '../components/Kepala'
 import { SesiContext } from './Sesi'
+import { ambilPengaturan } from '../../lib/pengaturan'
+import { namaKas } from '../../lib/merek'
 
 // Gerbang untuk semua halaman /bendahara/*:
 // login -> pastikan akun terdaftar sebagai admin -> tampilkan halaman + menu bendahara
@@ -12,6 +14,7 @@ export default function BendaharaLayout({ children }) {
   const [admin, setAdmin] = useState(undefined)
   const [pesan, setPesan] = useState('')
   const [sibuk, setSibuk] = useState(false)
+  const [nama, setNama] = useState('')
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSesi(data.session ?? null))
@@ -23,6 +26,8 @@ export default function BendaharaLayout({ children }) {
     if (!sesi) return setAdmin(undefined)
     supabase.from('admins').select('user_id').eq('user_id', sesi.user.id).maybeSingle()
       .then(({ data }) => setAdmin(!!data))
+    // nama kas organisasi untuk bilah atas
+    ambilPengaturan().then(({ data }) => setNama(namaKas(data)))
   }, [sesi])
 
   async function masuk(e) {
@@ -78,7 +83,7 @@ export default function BendaharaLayout({ children }) {
 
   return (
     <SesiContext.Provider value={{ email: sesi.user.email }}>
-      <Kepala mode="admin">
+      <Kepala mode="admin" nama={nama}>
         <Link href="/" className="hide-hp">Lihat sebagai anggota</Link>
         <button className="btn kecil terang" onClick={() => supabase.auth.signOut()}>Keluar</button>
       </Kepala>

@@ -421,3 +421,11 @@ body>main{flex:1 0 auto;width:100%}
 /* nama kas organisasi bisa panjang: potong dengan … di bilah atas */
 .merek{min-width:0}
 .merek-nama{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+
+/* laporan: keterangan "Dari ... ke ..." di baris sendiri */
+.uraian-ket{display:block}
+/* menu bawah bendahara (5 menu): huruf sedikit lebih kecil agar tidak menempel ke tepi */
+.menu-bawah.admin a{font-size:.8rem;min-width:0}
+.menu-bawah.admin .tx-menu{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* halaman catat di HP: formulir dulu, kartu saldo sesudahnya */
+@media (max-width:959px){.tata.form-dulu .samping{order:2}}

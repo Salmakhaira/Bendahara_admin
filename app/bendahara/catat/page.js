@@ -155,7 +155,7 @@ function Form() {
   return (
     <main className="wrap">
       <h1 className="sr">{edit ? 'Ubah catatan' : 'Catat transaksi'}</h1>
-      <div className="tata admin">
+      <div className="tata admin form-dulu">
         <aside className="samping">
           {ringkas && <Saldo r={ringkas} />}
           {sukses?.dariProgram && <Link className="btn garis blok" href="/bendahara/program">‹ Kembali ke program</Link>}
@@ -192,6 +192,19 @@ function Form() {
               </label>
             </fieldset>
 
+            <div className="grid2">
+              <label className="f">Jumlah (Rp)
+                <input
+                  inputMode="numeric" autoComplete="off" placeholder="0" required
+                  value={titik(form.jumlah)}
+                  onChange={(e) => setForm((f) => ({ ...f, jumlah: digit(e.target.value) }))}
+                />
+              </label>
+              <label className="f">Tanggal
+                <input type="date" required value={form.tanggal} onChange={set('tanggal')} />
+              </label>
+            </div>
+
             {masuk && pilihanAnggota.length > 0 && (
               <label className="f">Dari anggota
                 <select value={form.anggotaId} onChange={pilihAnggota}>
@@ -221,18 +234,13 @@ function Form() {
               </label>
             )}
 
-            <div className="grid2">
-              <label className="f">Tanggal
-                <input type="date" required value={form.tanggal} onChange={set('tanggal')} />
-              </label>
-              <label className="f">Jumlah (Rp)
-                <input
-                  inputMode="numeric" autoComplete="off" placeholder="0" required
-                  value={titik(form.jumlah)}
-                  onChange={(e) => setForm((f) => ({ ...f, jumlah: digit(e.target.value) }))}
-                />
-              </label>
-            </div>
+            <label className="f">Keperluan <b className="wajib">wajib</b>
+                {programDipilih && !form.alasan && <small> contoh: Sumbangan untuk {programDipilih.nama}</small>}
+              <input
+                value={form.alasan} autoComplete="off"
+                onChange={set('alasan')}
+              />
+            </label>
 
             <label className="f">Kategori <small>(boleh dikosongkan)</small>
               <select value={form.kategori} onChange={set('kategori')}>
@@ -240,14 +248,6 @@ function Form() {
                 {KATEGORI.map((k) => <option key={k}>{k}</option>)}
                 {form.kategori && !KATEGORI.includes(form.kategori) && <option>{form.kategori}</option>}
               </select>
-            </label>
-
-            <label className="f">Keperluan <b className="wajib">wajib</b>
-                {programDipilih && !form.alasan && <small> contoh: Sumbangan untuk {programDipilih.nama}</small>}
-              <input
-                value={form.alasan} autoComplete="off"
-                onChange={set('alasan')}
-              />
             </label>
 
             <label className="f">{edit?.bukti_path ? 'Ganti foto bukti' : 'Foto bukti transfer'} <small>(boleh dikosongkan)</small>

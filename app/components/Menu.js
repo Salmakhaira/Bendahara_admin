@@ -16,7 +16,8 @@ const IKON = {
 // [alamat, label, ikon, alamat lain yang ikut menandai menu ini]
 const MENU = {
   anggota: [
-    ['/', 'Beranda', 'beranda', ['/program']],
+    ['/', 'Beranda', 'beranda'],
+    ['/program', 'Program', 'program'],
     ['/catatan', 'Catatan', 'catatan', ['/laporan', '/riwayat']],
     ['/info', 'Info', 'info'],
   ],

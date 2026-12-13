@@ -88,8 +88,8 @@ export default async function LaporanBulan({ params }) {
                     <tr key={t.id}>
                       <td className="nowrap">{tgl(t.tanggal)}</td>
                       <td>
-                        <b>{t.alasan}</b>
-                        <small>Dari {t.dari || 'Kas'} ke {t.ke || 'Kas'}{t.program_id && namaProgram[t.program_id] ? ` · ${namaProgram[t.program_id]}` : t.kategori ? ` · ${t.kategori}` : ''}</small>
+                        <b>{t.alasan}</b>{' '}
+                        <small className="uraian-ket">Dari {t.dari || 'Kas'} ke {t.ke || 'Kas'}{t.program_id && namaProgram[t.program_id] ? ` · ${namaProgram[t.program_id]}` : t.kategori ? ` · ${t.kategori}` : ''}</small>
                       </td>
                       <td className="r m">{t.tipe === 'masuk' ? rp(t.jumlah) : ''}</td>
                       <td className="r k">{t.tipe === 'keluar' ? rp(t.jumlah) : ''}</td>

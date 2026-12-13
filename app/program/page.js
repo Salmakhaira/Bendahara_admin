@@ -18,8 +18,8 @@ export default async function Program() {
       <main className="wrap sempit">
         <h1>Program</h1>
         <p className="pengantar">
-          Kas ini berjalan dengan sumbangan sukarela. Setiap program adalah tujuan yang bermanfaat;
-          di sini terlihat berapa yang terkumpul dan ke mana uangnya disalurkan.
+          Program adalah tujuan pengumpulan dana, misalnya kegiatan, santunan, atau pembangunan.
+          Di sini terlihat berapa yang terkumpul dan ke mana uangnya disalurkan.
         </p>
         {pr.error && <div className="notif err" role="alert">Program belum bisa dimuat. Bendahara perlu menjalankan schema.sql terbaru.</div>}
         {!pr.error && daftar.length === 0 && <p className="kosong">Belum ada program.</p>}
