@@ -16,7 +16,7 @@ export const metadata = {
   applicationName: APLIKASI,
   // data kas organisasi: jangan dimunculkan di Google
   robots: { index: false, follow: false },
-  icons: { icon: '/icon-192.png', apple: '/apple-touch-icon.png' },
+  icons: { icon: [{ url: '/logo.svg', type: 'image/svg+xml' }, { url: '/icon-192.png', sizes: '192x192' }], apple: '/apple-touch-icon.png' },
   appleWebApp: { capable: true, title: APLIKASI, statusBarStyle: 'default' },
   openGraph: { type: 'website', siteName: APLIKASI, title: APLIKASI, description: DESKRIPSI, locale: 'id_ID' },
   formatDetection: { telephone: false },

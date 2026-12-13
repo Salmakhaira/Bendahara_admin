@@ -14,7 +14,12 @@ export default function Gambar() {
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '72px 80px', background: '#f5f6fa', color: '#172033', fontFamily: 'sans-serif' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 112, height: 112, borderRadius: 28, background: '#2848c9', color: '#fff', fontSize: 48, fontWeight: 700 }}>Rp</div>
+          <svg width="112" height="112" viewBox="0 0 64 64">
+            <rect width="64" height="64" rx="16" fill="#2848c9" />
+            <path d="M13 40c7 0 9-9 16-9s9-9 16-9h6" fill="none" stroke="#fff" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M44 15l8 7-8 7" fill="none" stroke="#fff" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M13 50h38" stroke="#7fe0a6" strokeWidth="5" strokeLinecap="round" />
+          </svg>
           <div style={{ fontSize: 64, fontWeight: 700 }}>Kasflow</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>

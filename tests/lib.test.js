@@ -8,6 +8,7 @@ import { kelompokkan } from '../lib/riwayat.js'
 import { linkWa, pesanTransaksi, pesanAjakan } from '../lib/wa.js'
 import { rapikanUrl } from '../lib/situs.js'
 import { namaKas } from '../lib/merek.js'
+import { alamatKas, slugDariPath, saranSlug, POLA_SLUG } from '../lib/alamat.js'
 
 test('format: rupiah, bulan, rentang', () => {
   assert.equal(rp(1500000), 'Rp 1.500.000')
@@ -204,4 +205,16 @@ test('merek: nama kas bawaan dan pihak "Kas" dianggap kosong saat impor', () => 
     '2026-10-04;Keluar;Konsumsi;20000;Kas Keluarga;Toko;Snack\r\n'))
   assert.equal(baris[0].ke, null)
   assert.equal(baris[1].dari, null)
+})
+
+test('alamat: alamat kas, slug dari path, saran slug', () => {
+  assert.equal(alamatKas('masjid', '/catatan'), '/k/masjid/catatan')
+  assert.equal(alamatKas('masjid', '/'), '/k/masjid')
+  assert.equal(alamatKas('masjid'), '/k/masjid')
+  assert.equal(slugDariPath('/k/rt-05/laporan/2026-11'), 'rt-05')
+  assert.equal(slugDariPath('/daftar'), null)
+  assert.equal(saranSlug('Kas Masjid Al-Ikhlas'), 'kas-masjid-al-ikhlas')
+  assert.equal(saranSlug('  RT 05 / RW 02!! '), 'rt-05-rw-02')
+  assert.equal(saranSlug('Café Ümmah'), 'cafe-ummah')
+  assert.ok(POLA_SLUG.test('rt-05') && !POLA_SLUG.test('-rt') && !POLA_SLUG.test('ab') && !POLA_SLUG.test('Kas'))
 })

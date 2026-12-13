@@ -46,7 +46,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .bar{background:var(--kertas);border-bottom:1px solid var(--garis);position:sticky;top:0;z-index:20}
 .bar-in{max-width:88rem;margin:0 auto;padding:.6rem clamp(.9rem,3vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:.4rem 1rem;flex-wrap:nowrap}
 .merek{display:flex;align-items:center;gap:.65rem;color:var(--tinta);text-decoration:none;font-size:1.12rem;font-weight:700}
-.logo{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:.6rem;background:var(--primer);color:#fff;font-size:.85rem;font-weight:700}
+.logo{display:block;flex:none;width:2.2rem;height:2.2rem}
 .bar-nav{display:flex;align-items:center;gap:.4rem 1.2rem;flex-wrap:wrap}
 .bar-nav a:not(.btn){color:var(--tinta);font-weight:700;text-decoration:none;padding:.4rem 0}
 .bar-nav a:not(.btn):hover{color:var(--primer);text-decoration:underline;text-underline-offset:.3rem}
@@ -429,3 +429,46 @@ body>main{flex:1 0 auto;width:100%}
 .menu-bawah.admin .tx-menu{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* halaman catat di HP: formulir dulu, kartu saldo sesudahnya */
 @media (max-width:959px){.tata.form-dulu .samping{order:2}}
+
+/* isian alamat kas: "/k/" + slug */
+.isian-alamat{display:flex;align-items:center;gap:.4rem;margin-top:.3rem}
+.isian-alamat input{margin-top:0}
+.alamat-kas{font-size:1rem!important;letter-spacing:0!important;overflow-wrap:anywhere}
+
+/* ---------- landing page ---------- */
+.landing{width:100%}
+.hero{max-width:76rem;margin:0 auto;padding:clamp(1.5rem,6vw,4.5rem) clamp(.9rem,3vw,2rem) 2rem;display:grid;gap:2rem;align-items:center}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.12;letter-spacing:-.01em;margin:0 0 .6rem}
+.hero-sub{font-size:1.15rem;color:var(--redup);max-width:36rem}
+.hero-aksi{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.3rem 0}
+.untuk{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.45rem}
+.untuk li{background:var(--kertas);border:1px solid var(--garis);border-radius:999px;padding:.15rem .8rem;font-size:.9rem;color:var(--redup)}
+.contoh-layar{position:relative;display:grid;gap:.8rem;background:var(--kertas);border:1px solid var(--garis);border-radius:1.4rem;padding:1rem;box-shadow:0 18px 40px -24px rgba(23,32,51,.35)}
+.contoh-label{position:absolute;top:-.7rem;right:1rem;background:var(--ubah-bg);color:var(--ubah);font-size:.78rem;font-weight:700;border-radius:999px;padding:.1rem .7rem}
+.contoh-layar .saldo-angka{font-size:clamp(1.8rem,5vw,2.3rem)}
+@media (min-width:900px){.hero{grid-template-columns:1.1fr .9fr;gap:3rem}}
+.bagian{max-width:76rem;margin:0 auto;padding:2.5rem clamp(.9rem,3vw,2rem)}
+.bagian h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:.4rem}
+.bagian-sub{color:var(--redup);max-width:40rem;margin-bottom:1.2rem}
+.kisi-fitur{display:grid;gap:.9rem;grid-template-columns:1fr}
+@media (min-width:640px){.kisi-fitur{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.kisi-fitur{grid-template-columns:repeat(3,1fr)}}
+.kartu-fitur{background:var(--kertas);border:1px solid var(--garis);border-radius:var(--r);padding:1rem 1.1rem}
+.kartu-fitur h3{margin-bottom:.3rem}
+.kartu-fitur p{margin:0;color:var(--redup);font-size:.98rem}
+.langkah-kerja{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.9rem}
+@media (min-width:900px){.langkah-kerja{grid-template-columns:repeat(3,1fr)}}
+.langkah-kerja li{display:flex;gap:.9rem;align-items:flex-start;background:var(--kertas);border:1px solid var(--garis);border-radius:var(--r);padding:1rem 1.1rem}
+.langkah-kerja p{margin:.2rem 0 0;color:var(--redup)}
+.nomor{flex:none;display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--primer);color:#fff;font-weight:700}
+.aman>div{background:var(--primer-bg);border:1px solid #d3dcf6;border-radius:1.2rem;padding:clamp(1.1rem,3vw,2rem)}
+.aman p{max-width:48rem;margin:0}
+.tanya{display:grid;gap:.6rem;margin-top:1rem}
+.tanya details{padding:0}
+.tanya summary{cursor:pointer;padding:.9rem 1rem;font-weight:700;min-height:3rem}
+.tanya details p{padding:0 1rem 1rem;margin:0;color:var(--redup)}
+.ajakan{text-align:center;display:grid;justify-items:center;gap:.4rem;padding-bottom:3.5rem}
+.ajakan p{color:var(--redup);margin-bottom:.8rem}
+/* baris tautan (Kelola, Kas saya): teks di kiri, panah di kanan */
+a.lap-baris{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+@media (max-width:760px){.hide-sempit{display:none}}

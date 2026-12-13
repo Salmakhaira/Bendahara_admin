@@ -1,28 +1,35 @@
 import Link from 'next/link'
 import { MenuAtas, MenuBawah } from './Menu'
-import { APLIKASI } from '../../lib/merek'
+import Logo from './Logo'
+import { APLIKASI } from '@/lib/merek'
+import { alamatKas } from '@/lib/alamat'
 
 // Bilah atas + menu bawah (HP).
+// slug: alamat kas (tanpa slug = halaman umum Kasflow, tanpa menu kas)
 // mode: 'anggota' | 'admin' | false (tanpa menu, untuk halaman login)
-// nama: nama kas dari Pengaturan (halaman anggota memakai KepalaUmum yang mengisinya).
+// nama: nama kas organisasi
 // children: isi sisi kanan bilah atas.
-export default function Kepala({ mode = 'anggota', nama, children }) {
+export default function Kepala({ slug, mode = 'anggota', nama, children }) {
+  const beranda = slug ? alamatKas(slug, mode === 'admin' ? '/bendahara' : '/') : '/'
+  const adaMenu = slug && mode
   return (
     <>
       <header className="bar">
         <div className="bar-in">
-          <Link href={mode === 'admin' ? '/bendahara' : '/'} className="merek">
-            <span className="logo" aria-hidden="true">Rp</span>
+          <Link href={beranda} className="merek">
+            <Logo />
             <span className="merek-nama">{nama || APLIKASI}</span>
             {mode === 'admin' && <span className="tag-admin">Bendahara</span>}
           </Link>
-          {mode && <MenuAtas mode={mode} />}
+          {adaMenu && <MenuAtas mode={mode} slug={slug} />}
           <div className="bar-kanan">
-            {children ?? <Link href="/bendahara" className="btn kecil terang">Bendahara</Link>}
+            {children ?? (slug
+              ? <Link href={alamatKas(slug, '/bendahara')} className="btn kecil terang">Bendahara</Link>
+              : <Link href="/masuk" className="btn kecil terang">Masuk</Link>)}
           </div>
         </div>
       </header>
-      {mode && <MenuBawah mode={mode} />}
+      {adaMenu && <MenuBawah mode={mode} slug={slug} />}
     </>
   )
 }

@@ -2,91 +2,94 @@
 
 **Pencatatan kas untuk bendahara, terbuka untuk semua anggota.**
 
-Kasflow membantu bendahara organisasi (komunitas, masjid, RT/RW, arisan, kepanitiaan, keluarga besar, dll.)
+Kasflow membantu bendahara organisasi (masjid, RT/RW, arisan, komunitas, kepanitiaan, keluarga besar, dll.)
 mencatat uang masuk dan keluar dengan cepat, dan membantu anggota memantau saldo dan arus kas tanpa perlu login.
-**Anggota** hanya bisa melihat; **bendahara (admin)** satu-satunya yang bisa menambah, mengubah, dan menghapus.
 
-Satu pemasangan = satu kas organisasi. Organisasi lain cukup memasang salinannya sendiri (langkah di bawah).
-Nama kas yang tampil di bilah atas diambil dari **Kelola > Pengaturan > Nama kas**.
+Satu pemasangan Kasflow menampung **banyak kas**. Bendahara mendaftar sendiri, membuat kas organisasinya,
+dan membagikan alamat kas ke anggota. Anggota hanya bisa melihat; hanya **pengurus** kas itu yang bisa mengubah.
 
-| Halaman | Untuk | Isi |
+| Alamat | Untuk | Isi |
 |---|---|---|
-| `/` | Anggota | Saldo, program berjalan, catatan terbaru |
-| `/catatan`, `/laporan` | Anggota | Semua catatan dengan filter, laporan bulanan yang bisa dicetak, unduh CSV |
-| `/riwayat` | Anggota | Log otomatis setiap tambah/ubah/hapus (tidak bisa dihapus) |
-| `/bendahara` | Bendahara | Login, catat, ubah, hapus, impor Excel, pengaturan |
+| `/` | Umum | Landing page Kasflow |
+| `/daftar`, `/masuk` | Bendahara | Buat akun, masuk |
+| `/kas-saya` | Bendahara | Daftar kas yang dikelola, buat kas baru, terima undangan |
+| `/k/<alamat>` | Anggota | Saldo, program, catatan, laporan bulanan (bisa dicetak), riwayat, info |
+| `/k/<alamat>/bendahara` | Pengurus | Catat, ubah, hapus, program, anggota, impor Excel, pengaturan, pengurus |
+
+## Peran
+
+- **Pemilik**: pembuat kas. Bisa semuanya, termasuk mengundang dan mengeluarkan pengurus.
+- **Bendahara**: diundang pemilik lewat email (Kelola > Pengurus). Bisa mencatat, mengelola program/anggota, dan mengubah pengaturan.
+- **Anggota**: tanpa akun. Membuka alamat kas. Untuk **kas privat**, memasukkan kode akses sekali di perangkatnya.
 
 ## Pasang dari awal
 
-1. **Supabase**: buat proyek. Di *Authentication > Users > Add user*, buat akun email + kata sandi Anda,
-   lalu matikan *Allow new users to sign up*.
-2. Buka `schema.sql`, **ganti email di baris paling bawah** dengan email akun tadi, lalu jalankan seluruh isinya
-   di *SQL Editor*.
-3. Salin `.env.example` menjadi `.env.local`, isi URL dan anon key (*Project Settings > API*).
-4. `npm install && npm run dev`
-5. Deploy: push ke GitHub, import di Vercel, isi 2 environment variable yang sama.
-6. Opsional: pakai domain sendiri (lihat bagian berikut).
+1. **Supabase**: buat proyek. Di *Authentication > Sign In / Providers > Email*:
+   - nyalakan **Allow new users to sign up** (bendahara mendaftar sendiri);
+   - nyalakan **Confirm email** (wajib: undangan pengurus hanya diterima untuk email yang sudah dikonfirmasi).
+2. *Authentication > URL Configuration*: isi **Site URL** dengan alamat situs (mis. `https://kasflow.vercel.app`)
+   dan tambahkan `https://<alamat situs>/kas-saya` di **Redirect URLs**.
+3. Jalankan seluruh isi `schema.sql` di *SQL Editor*.
+4. Salin `.env.example` menjadi `.env.local`, isi URL dan anon key (*Project Settings > API*).
+5. `npm install && npm run dev`
+6. Deploy: push ke GitHub, import di Vercel, isi environment variable yang sama.
+
+## Pindah dari versi satu kas (Kas Keluarga / Kasflow lama)
+
+Versi lama menyimpan satu kas di halaman depan (`/`). Di versi ini halaman depan menjadi landing page,
+dan kas lama pindah ke `/k/<alamat>`. Urutannya penting: **database dulu, baru kode**.
+
+1. **Cadangkan**: Kelola > Unduh cadangan (CSV) di situs lama.
+2. Supabase: atur pendaftaran dan URL seperti langkah 1–2 di atas.
+3. *SQL Editor*: jalankan `schema.sql` yang baru. Data lama tidak hilang; situs lama masih berjalan.
+4. Buka `migrasi-kasflow.sql`, ganti `slug_kas` (alamat kas, mis. `keluarga-besar`) dan `email_bend`
+   (email akun bendahara lama), lalu jalankan. Semua catatan, anggota, program, riwayat, dan pengaturan
+   dipindahkan ke kas itu; akun bendahara lama menjadi **pemilik**.
+5. Vercel > Settings > Environment Variables: tambahkan `KAS_LAMA` = alamat kas tadi (mis. `keluarga-besar`).
+   Tautan lama seperti `/catatan` atau `/bendahara` otomatis dialihkan ke `/k/keluarga-besar/...`.
+6. Deploy kode versi ini.
+7. Bagikan alamat baru (`/k/keluarga-besar`) ke grup. Ikon di layar utama HP perlu dipasang ulang dari alamat baru.
+
+Tabel lama `admins` dan `pengaturan` dibiarkan (tidak dipakai lagi) supaya mudah kembali jika perlu.
+
+## Kas privat
+
+Kelola > Pengaturan > **Privat**. Kasflow membuat kode akses 10 karakter (hanya ditampilkan sekali; yang
+disimpan hanya hash-nya). Anggota memasukkan kode di halaman kas, lalu kode tersimpan di perangkatnya.
+"Buat kode baru" langsung membatalkan kode lama. Pemeriksaan kode dilakukan di database (RLS), bukan di tampilan.
+
+Catatan: foto bukti transfer disimpan di bucket publik dengan alamat acak yang panjang. Alamat foto
+tidak bisa ditebak, tetapi siapa pun yang sudah memegang alamat foto tetap bisa membukanya.
 
 ## Pakai domain sendiri
 
-Situs tetap bisa dibuka di alamat `*.vercel.app`; domain sendiri (mis. `kas.namaorganisasi.id`) membuatnya lebih mudah diingat dan dipercaya.
+1. Beli domain (Niagahoster, Rumahweb, Cloudflare, dll.). Subdomain dari domain yang sudah ada juga bisa.
+2. **Vercel > Project > Settings > Domains > Add**, lalu buat record DNS yang ditampilkan Vercel
+   (`CNAME` untuk subdomain, `A` untuk domain utama). HTTPS dibuat otomatis.
+3. Ubah domain `*.vercel.app` menjadi **Redirect to** domain baru (308).
+4. Environment variable `NEXT_PUBLIC_SITE_URL` = `https://domain-anda`, lalu **Redeploy**. Dipakai untuk tautan di pesan WhatsApp dan gambar pratinjau.
+5. Supabase > Authentication > URL Configuration: ganti Site URL dan Redirect URLs ke domain baru.
 
-1. **Beli domain** di registrar mana pun (Niagahoster, Rumahweb, Cloudflare, dll.). Subdomain dari domain yang sudah ada juga bisa.
-2. **Vercel > Project > Settings > Domains > Add**, ketik domainnya. Vercel menampilkan catatan DNS yang perlu dibuat:
-   - subdomain (`kas.namaorganisasi.id`): record `CNAME` ke nilai yang diberikan Vercel;
-   - domain utama (`namaorganisasi.id`): record `A` ke IP yang diberikan Vercel.
-   Buat record itu di panel DNS registrar, lalu tunggu sampai status di Vercel *Valid Configuration* (biasanya beberapa menit, paling lama 48 jam). Sertifikat HTTPS dibuat otomatis.
-3. Agar alamat lama ikut pindah: di daftar Domains, ubah domain `*.vercel.app` menjadi **Redirect to** domain baru (308).
-4. **Vercel > Settings > Environment Variables**: tambahkan `NEXT_PUBLIC_SITE_URL` = `https://kas.namaorganisasi.id` (Production), lalu **Redeploy**.
-   Variabel ini dipakai untuk tautan di pesan WhatsApp dan gambar pratinjau tautan, jadi anggota selalu menerima alamat domain sendiri.
-5. **Supabase > Authentication > URL Configuration**: isi *Site URL* dengan domain baru (login bendahara memakai email + kata sandi, jadi ini hanya untuk jaga-jaga).
-
-Situs tetap tidak diindeks Google (`noindex`), juga di domain baru. Gambar pratinjau tautan (`app/opengraph-image.js`) sengaja tidak memuat saldo atau nama.
-
-
-## Sudah memakai versi "Kas Keluarga"?
-
-Tidak perlu mengubah database untuk pergantian nama ke Kasflow. Pastikan **Kelola > Pengaturan > Nama kas** sudah terisi (mis. "Kas Keluarga Besar ..."): nama itu yang tampil di bilah atas, laporan, dan pesan WhatsApp. Catatan tanpa pihak kini tertulis "Kas" (sebelumnya "Kas keluarga"); file cadangan lama tetap bisa diimpor.
-
-## Sudah punya versi lebih lama lagi?
-
-Data lama aman. Cukup jalankan `schema.sql` yang baru (sudah idempoten, boleh diulang), dengan email Anda di baris
-paling bawah. Skema ini menambah: kolom `kategori`, tabel `admins`, riwayat perubahan, ringkasan bulanan, dan
-kebijakan penyimpanan foto yang lebih ketat. Setelah itu Anda **tidak perlu lagi** mengubah data lewat Table Editor.
+Landing page boleh diindeks mesin pencari; halaman kas (`/k/...`) tidak.
 
 ## Fitur
 
-Kas ini **sukarela**: tidak ada iuran wajib atau tagihan. Uang masuk adalah sumbangan, uang keluar adalah penyaluran untuk hal-hal yang bermanfaat.
-
-**Program** = tujuan sumbangan (misalnya "Santunan sakit", "Renovasi musala"). Target dana boleh kosong. Setiap transaksi boleh ditandai program, sehingga terlihat berapa yang terkumpul, berapa yang disalurkan, dan sisanya.
-
-**Anggota** (menu bawah di HP, menu atas di laptop): Beranda (saldo, program berjalan, cara berdonasi; dua kolom di laptop), Program (daftar dan detail program, ucapan terima kasih kepada penyumbang), Catatan, Laporan (per bulan, bisa dicetak / simpan PDF, ada ringkasan per program), Info (rekening, pengurus, cara pasang di layar utama HP).
-
-**Bendahara** (`/bendahara`): Ringkasan, Program (buat, ubah, tandai selesai), Catat (pilih nama dari daftar, pilih program), Catatan (ubah / hapus), Kelola (Daftar nama, Pengaturan, Impor Excel/CSV, Riwayat, Unduh cadangan).
-
-**WhatsApp**: bagikan ringkasan saldo, catatan baru, dan ajakan berdonasi per program (tanpa menyebut nama siapa pun).
-
-**PWA**: buka situs di HP lalu "Tambahkan ke layar utama".
-
-### Setelah update
-1. Jalankan ulang `schema.sql` di Supabase SQL Editor (aman diulang; menambah tabel `program` dan kolom `program_id`). Kolom iuran dari versi sebelumnya dibiarkan, tidak dipakai.
-2. **Kelola > Program**: buat program pertama. **Kelola > Pengaturan**: isi rekening.
-3. Catatan lama bisa diimpor lewat **Kelola > Impor**: unduh template Excel (.xlsx), isi, lalu unggah. Kolom: Tanggal, Bulan, Uang Masuk, Uang Keluar, Total, Keterangan (opsional: Dari, Untuk, Kategori, Program; nama program harus sudah dibuat). File CSV juga masih bisa dipakai.
-
-### Catatan privasi
-Nama penyumbang dan jumlahnya bisa dibaca siapa pun yang memegang tautan situs (sama seperti catatan kas). Jangan isi data sensitif di kolom catatan.
+- **Program**: tujuan pengumpulan dana (renovasi, santunan, acara), boleh dengan target. Terlihat terkumpul, disalurkan, dan sisa.
+- **Anggota** (menu bawah di HP, menu atas di laptop): Beranda, Program, Catatan, Laporan (per bulan, bisa dicetak/PDF), Info, Riwayat.
+- **Bendahara**: Ringkasan, Program, Catat (Jumlah di atas, pilih nama dan program), Catatan (ubah/hapus), Kelola (Anggota, Pengaturan, Pengurus, Impor Excel/CSV, Riwayat, Unduh cadangan).
+- **WhatsApp**: bagikan ringkasan saldo, catatan baru, ajakan berdonasi, dan undangan pengurus.
+- **PWA**: di HP, buka alamat kas lalu "Tambahkan ke layar utama"; ikon membuka kas itu langsung.
 
 ## Perawatan
 
-- **Tes otomatis**: `npm install` lalu `npm test` (19 tes untuk pembaca impor, filter, ringkasan program, riwayat, pesan WhatsApp, alamat domain, dan nama kas). Tidak butuh koneksi Supabase.
-- **Supabase paket gratis dijeda bila lama tidak aktif.** File `vercel.json` menjadwalkan panggilan harian ke `/api/ping` supaya project tetap aktif. Jika situs tiba-tiba kosong, buka dashboard Supabase dan tekan *Restore*.
-- **Cadangan**: Kelola > Unduh cadangan menghasilkan CSV yang bisa diimpor kembali lewat Kelola > Impor.
-- **Impor ratusan baris** muncul di Riwayat sebagai satu entri gabungan, bukan ratusan baris.
+- **Tes otomatis**: `npm test` (20 tes: pembaca impor, filter, ringkasan program, riwayat, pesan WhatsApp, alamat, nama kas). Tidak butuh Supabase.
+- **Uji aturan keamanan database**: `bash tests/db/jalankan.sh` menguji migrasi, isolasi antar-kas, kas privat, undangan, dan peran di Postgres lokal (dengan tiruan lingkungan Supabase). Petunjuk menyiapkan Postgres ada di bagian atas skrip.
+- **Supabase paket gratis dijeda bila lama tidak aktif.** `vercel.json` menjadwalkan panggilan harian ke `/api/ping`.
+- **Cadangan**: Kelola > Unduh cadangan menghasilkan CSV yang bisa diimpor kembali.
 
 ## Keamanan
 
-- Hak ubah dijaga di **database** (Row Level Security + tabel `admins`), bukan hanya disembunyikan di tampilan.
-  Anon key yang terlihat di browser hanya bisa *membaca*.
-- Data tampil untuk siapa pun yang memegang tautannya (tanpa login) dan tidak diindeks Google.
-  Bagikan tautan hanya di grup organisasi.
-- Foto bukti: hanya gambar, maks 5 MB, otomatis dikecilkan di HP sebelum diunggah.
+- Semua hak akses dijaga di **database** (Row Level Security). Setiap baris data punya `kas_id`; pengurus hanya bisa mengubah kas miliknya, dan transaksi tidak bisa menunjuk program/anggota kas lain.
+- Anon key yang terlihat di browser hanya bisa membaca kas yang terbuka (atau kas privat dengan kode yang benar).
+- Undangan pengurus hanya diterima oleh akun dengan email yang sama dan sudah dikonfirmasi.
+- Foto bukti: hanya gambar, maks 5 MB, disimpan per folder kas; hanya pengurus kas itu yang bisa mengunggah/menghapus.

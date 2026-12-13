@@ -2,7 +2,8 @@ import Link from 'next/link'
 import { rp } from '../../lib/format'
 
 // Kartu ringkas satu program: terkumpul, target (jika ada), disalurkan.
-export default function KartuProgram({ p, h, href = '/program/' + p.id, aksi }) {
+// href: alamat detail program (wajib, karena alamat bergantung pada kas)
+export default function KartuProgram({ p, h, href, aksi }) {
   return (
     <article className="program-kartu">
       <div className="alat">

@@ -1,6 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { alamatKas } from '@/lib/alamat'
 
 const IKON = {
   beranda: <path d="M3 11l9-8 9 8M5.5 9.5V20h4.5v-6h4v6h4.5V9.5" />,
@@ -13,7 +14,7 @@ const IKON = {
   kelola: (<><path d="M4 7h9M18 7h2M4 17h2M11 17h9" /><circle cx="15.5" cy="7" r="2.3" /><circle cx="8.5" cy="17" r="2.3" /></>),
 }
 
-// [alamat, label, ikon, alamat lain yang ikut menandai menu ini]
+// [alamat (relatif terhadap kas), label, ikon, alamat lain yang ikut menandai menu ini]
 const MENU = {
   anggota: [
     ['/', 'Beranda', 'beranda'],
@@ -26,15 +27,19 @@ const MENU = {
     ['/bendahara/program', 'Program', 'program'],
     ['/bendahara/catat', 'Catat', 'catat'],
     ['/bendahara/catatan', 'Catatan', 'catatan'],
-    ['/bendahara/kelola', 'Kelola', 'kelola', ['/bendahara/anggota', '/bendahara/pengaturan', '/bendahara/impor']],
+    ['/bendahara/kelola', 'Kelola', 'kelola', ['/bendahara/anggota', '/bendahara/pengaturan', '/bendahara/impor', '/bendahara/pengurus']],
   ],
 }
 
+// path = alamat relatif terhadap kas, mis. /catatan
 const aktif = (path, [href, , , lain = []]) => {
   if (href === '/bendahara') return path === href
   if (href === '/') return path === '/' || lain.some((h) => path === h || path.startsWith(h + '/'))
   return [href, ...lain].some((h) => path === h || path.startsWith(h + '/'))
 }
+
+// Alamat halaman relatif terhadap kas: /k/masjid/catatan -> /catatan
+const relatif = (path, slug) => path.slice(alamatKas(slug).length) || '/'
 
 const Ikon = ({ nama }) => (
   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -43,12 +48,12 @@ const Ikon = ({ nama }) => (
 )
 
 // Menu di bilah atas (laptop)
-export function MenuAtas({ mode }) {
-  const path = usePathname() ?? ''
+export function MenuAtas({ mode, slug }) {
+  const path = relatif(usePathname() ?? '', slug)
   return (
     <nav className="menu-atas" aria-label="Menu utama">
       {MENU[mode].map((m) => (
-        <Link key={m[0]} href={m[0]} className={aktif(path, m) ? 'on' : ''} aria-current={aktif(path, m) ? 'page' : undefined}>
+        <Link key={m[0]} href={alamatKas(slug, m[0])} className={aktif(path, m) ? 'on' : ''} aria-current={aktif(path, m) ? 'page' : undefined}>
           {m[1]}
         </Link>
       ))}
@@ -57,14 +62,14 @@ export function MenuAtas({ mode }) {
 }
 
 // Menu di bagian bawah layar (HP): ikon besar + tulisan
-export function MenuBawah({ mode }) {
-  const path = usePathname() ?? ''
+export function MenuBawah({ mode, slug }) {
+  const path = relatif(usePathname() ?? '', slug)
   return (
     <nav className={'menu-bawah ' + mode} aria-label="Menu utama">
       {MENU[mode].map((m) => (
         <Link
           key={m[0]}
-          href={m[0]}
+          href={alamatKas(slug, m[0])}
           className={(aktif(path, m) ? 'on ' : '') + (m[2] === 'catat' ? 'utama' : '')}
           aria-current={aktif(path, m) ? 'page' : undefined}
         >
