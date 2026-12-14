@@ -19,7 +19,8 @@ export default async function LayoutAnggota({ params, children }) {
   const k = await kasHalaman(params.slug)
   return (
     <>
-      <Kepala slug={k.slug} nama={k.info.nama_kas} />
+      {/* Kas privat sebelum kode dimasukkan: tanpa menu, karena isinya belum boleh dibuka. */}
+      <Kepala slug={k.slug} nama={k.info.nama_kas} mode={k.boleh ? 'anggota' : false} />
       {k.boleh ? children : <Gerbang slug={k.slug} nama={k.info.nama_kas} salah={cookies().get('kf_kode_salah')?.value === '1'} />}
     </>
   )

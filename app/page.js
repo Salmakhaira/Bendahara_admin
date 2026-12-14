@@ -7,6 +7,7 @@ export const metadata = {
   title: `${APLIKASI} — pencatatan kas untuk bendahara organisasi`,
   // halaman ini boleh muncul di mesin pencari (halaman kas tetap tidak)
   robots: { index: true, follow: true },
+  alternates: { canonical: '/' },
 }
 
 const UNTUK = ['Masjid dan musala', 'RT / RW', 'Arisan', 'Komunitas dan klub', 'Panitia acara', 'Keluarga besar']
@@ -63,7 +64,7 @@ export default function Landing() {
     <>
       <Kepala mode={false}>
         <Link href="/masuk">Masuk</Link>
-        <Link href="/daftar" className="btn kecil">Buat kas gratis</Link>
+        <Link href="/daftar" className="btn kecil"><span className="hide-hp">Buat kas gratis</span><span className="hanya-hp">Daftar</span></Link>
       </Kepala>
       <main className="landing">
         <section className="hero">

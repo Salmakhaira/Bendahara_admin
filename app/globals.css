@@ -472,3 +472,11 @@ body>main{flex:1 0 auto;width:100%}
 /* baris tautan (Kelola, Kas saya): teks di kiri, panah di kanan */
 a.lap-baris{grid-template-columns:minmax(0,1fr) auto;align-items:center}
 @media (max-width:760px){.hide-sempit{display:none}}
+
+/* Hanya di HP sempit (pasangan .hide-hp) */
+.hanya-hp{display:none}
+@media (max-width:420px){.hanya-hp{display:inline}.bar-kanan{gap:.35rem}}
+/* Halaman teks: Kebijakan Privasi, Syarat Penggunaan */
+.dokumen h2{margin:1.6rem 0 .5rem}
+.dokumen p,.dokumen li{line-height:1.6}
+.dokumen ul{padding-left:1.2rem;display:grid;gap:.4rem;margin:.4rem 0}

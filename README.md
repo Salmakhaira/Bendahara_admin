@@ -12,6 +12,8 @@ dan membagikan alamat kas ke anggota. Anggota hanya bisa melihat; hanya **pengur
 |---|---|---|
 | `/` | Umum | Landing page Kasflow |
 | `/daftar`, `/masuk` | Bendahara | Buat akun, masuk |
+| `/lupa-sandi`, `/atur-sandi` | Bendahara | Minta tautan dan buat kata sandi baru |
+| `/privasi`, `/syarat` | Umum | Kebijakan Privasi dan Syarat Penggunaan (kontak dari `NEXT_PUBLIC_KONTAK_EMAIL`) |
 | `/kas-saya` | Bendahara | Daftar kas yang dikelola, buat kas baru, terima undangan |
 | `/k/<alamat>` | Anggota | Saldo, program, catatan, laporan bulanan (bisa dicetak), riwayat, info |
 | `/k/<alamat>/bendahara` | Pengurus | Catat, ubah, hapus, program, anggota, impor Excel, pengaturan, pengurus |
@@ -28,7 +30,7 @@ dan membagikan alamat kas ke anggota. Anggota hanya bisa melihat; hanya **pengur
    - nyalakan **Allow new users to sign up** (bendahara mendaftar sendiri);
    - nyalakan **Confirm email** (wajib: undangan pengurus hanya diterima untuk email yang sudah dikonfirmasi).
 2. *Authentication > URL Configuration*: isi **Site URL** dengan alamat situs (mis. `https://kasflow.vercel.app`)
-   dan tambahkan `https://<alamat situs>/kas-saya` di **Redirect URLs**.
+   dan tambahkan `https://<alamat situs>/kas-saya` serta `https://<alamat situs>/atur-sandi` (tautan lupa kata sandi) di **Redirect URLs**.
 3. Jalankan seluruh isi `schema.sql` di *SQL Editor*.
 4. Salin `.env.example` menjadi `.env.local`, isi URL dan anon key (*Project Settings > API*).
 5. `npm install && npm run dev`

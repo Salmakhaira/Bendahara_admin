@@ -34,7 +34,8 @@ export default function FormMasuk({ judul = 'Masuk bendahara', ket = 'Untuk menc
       </label>
       <button className="btn blok" disabled={sibuk}>{sibuk ? 'Memeriksa...' : 'Masuk'}</button>
       {pesan && <div className="notif err" role="alert">{pesan}</div>}
-      <p className="redup jarak"><small>Belum punya akun? <Link href="/daftar">Buat kas gratis</Link></small></p>
+      <p className="redup jarak"><small><Link href="/lupa-sandi">Lupa kata sandi?</Link></small></p>
+      <p className="redup"><small>Belum punya akun? <Link href="/daftar">Buat kas gratis</Link></small></p>
     </form>
   )
 }

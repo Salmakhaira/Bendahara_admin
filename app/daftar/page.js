@@ -66,7 +66,8 @@ function Daftar() {
             </label>
             <button className="btn blok" disabled={sibuk}>{sibuk ? 'Mendaftarkan...' : 'Daftar'}</button>
             {pesan && <div className={'notif ' + pesan.jenis} role="alert">{pesan.teks}</div>}
-            <p className="redup jarak"><small>Sudah punya akun? <Link href="/masuk">Masuk</Link></small></p>
+            <p className="redup jarak"><small>Dengan mendaftar, Anda menyetujui <Link href="/syarat">Syarat Penggunaan</Link> dan <Link href="/privasi">Kebijakan Privasi</Link>.</small></p>
+            <p className="redup"><small>Sudah punya akun? <Link href="/masuk">Masuk</Link></small></p>
           </form>
         )}
       </main>

@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import Logo from './Logo'
-import { APLIKASI, SLOGAN } from '@/lib/merek'
+import { APLIKASI, SLOGAN, KONTAK_EMAIL } from '@/lib/merek'
 import { alamatKas, slugDariPath } from '@/lib/alamat'
 
 // Kaki halaman. Di halaman kas: tautan kas itu. Di halaman umum: tautan Kasflow.
@@ -30,6 +30,7 @@ export default function Kaki() {
             <a href={u('/export')}>Unduh catatan (CSV)</a>
             <Link href={u('/info')}>Info &amp; cara pasang di HP</Link>
             <Link href="/">Tentang {APLIKASI}</Link>
+            <Link href="/privasi">Kebijakan privasi</Link>
           </nav>
         ) : (
           <nav className="kaki-tautan" aria-label="Tautan Kasflow">
@@ -38,6 +39,9 @@ export default function Kaki() {
             <Link href="/#tanya">Tanya jawab</Link>
             <Link href="/daftar">Buat kas gratis</Link>
             <Link href="/masuk">Masuk bendahara</Link>
+            <Link href="/privasi">Kebijakan privasi</Link>
+            <Link href="/syarat">Syarat penggunaan</Link>
+            {KONTAK_EMAIL && <a href={'mailto:' + KONTAK_EMAIL}>Hubungi kami</a>}
           </nav>
         )}
       </div>
